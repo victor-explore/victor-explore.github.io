@@ -258,7 +258,7 @@
     <div id="join">
       <h1>One question a day.<br><span class="y">A better couple.</span></h1>
       <p class="lede">Both of you answer the same small question. Then you see each other's answer, and talk.</p>
-      <form id="signup">
+      <form id="signup" novalidate>
         <input type="email" name="email_address" autocomplete="email" required placeholder="Your email">
         <button type="submit">Get the app</button>
       </form>
@@ -361,7 +361,7 @@
 </div>
 
 <script>
-  const KIT_FORM = '';
+  const KIT_FORM = 'https://app.kit.com/forms/10258044/subscriptions';
   const form = document.getElementById('signup');
   const hint = document.getElementById('hint');
   const button = form.querySelector('button');
