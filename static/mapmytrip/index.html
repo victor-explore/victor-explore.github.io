@@ -321,6 +321,16 @@
         body: new URLSearchParams({ email_address: input.value.trim() }),
       });
       const data = await res.json();
+      // Kit holds a sign-up it suspects is a bot until a person passes its check.
+      if (data.status === 'quarantined' && data.url) {
+        hint.style.color = '';
+        hint.textContent = 'One more step to show you are not a bot: ';
+        const link = Object.assign(document.createElement('a'), { href: data.url, target: '_blank', rel: 'noopener', textContent: 'tap here to finish' });
+        hint.append(link, '.');
+        button.disabled = false;
+        button.textContent = 'Get the app';
+        return;
+      }
       if (data.status !== 'success') throw new Error('Kit said: ' + JSON.stringify(data));
       document.getElementById('join').classList.add('joined');
     } catch (err) {
