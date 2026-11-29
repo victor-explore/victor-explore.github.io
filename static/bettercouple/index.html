@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Better Couple: one question a day</title>
+<meta name="description" content="One small question a day for the two of you. Answer it, see your partner's answer, talk about it. Join the list.">
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/devices.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0B0D12;
+    --paper: #F4F1EA;
+    --muted: #A39B90;
+    --red: #FF5A64;
+    --yellow: #FFD23F;
+    --teal: #3DDCB4;
+    --panel: #12495C;
+    --wine: #6E1F3C;
+    --heart: #E0456A;
+    --moon: #F4F1FF;
+    --panel-lo: #0C3644;
+    --night: #07222C;
+    --sam: #4CC29A;
+    --alex: #D0D0D4;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font: 400 17px/1.55 Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .caps { font: 700 12px/1 Inter, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+
+  header { padding-top: 22px; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--paper); text-decoration: none; }
+  .brand img { width: 44px; height: 44px; border-radius: 50%; }
+  .wordmark { font: 400 28px/1 "Bebas Neue", sans-serif; letter-spacing: .04em; }
+
+  .hero { display: grid; gap: 8px; padding-top: 28px; }
+  #join { display: contents; }
+  #join > :not(h1) { order: 2; }
+  .phone { order: 1; }
+  #signup { scroll-margin-top: 120px; }
+  h1, h2 { font-family: "Bebas Neue", sans-serif; font-weight: 400; letter-spacing: .02em; text-transform: uppercase; }
+  h1 { font-size: clamp(40px, 11vw, 80px); line-height: .92; }
+  h1 .y { display: inline-block; margin-top: .08em; }
+  h1 .y { color: var(--ink); background: var(--yellow); padding: 0 .12em .02em; border-radius: .08em; }
+  .lede { margin-top: 18px; max-width: 28em; font-size: 18px; color: #E7E2D8; }
+
+  form { margin-top: 24px; display: grid; gap: 10px; max-width: 460px; }
+  input[type=email] {
+    width: 100%; height: 56px; padding: 0 18px;
+    font: 400 17px Inter, sans-serif; color: var(--ink);
+    background: var(--paper); border: 0; border-radius: 99px; outline: none;
+  }
+  input[type=email]::placeholder { color: #8A8278; }
+  input[type=email]:focus { box-shadow: 0 0 0 3px var(--yellow); }
+  button, .btn {
+    height: 56px; padding: 0 28px; border: 0; border-radius: 99px; cursor: pointer;
+    font: 700 17px Inter, sans-serif; color: var(--ink); background: var(--yellow);
+    display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+  }
+  button:hover, .btn:hover { filter: brightness(1.06); }
+  button:disabled { opacity: .7; cursor: default; }
+  button:focus-visible, .btn:focus-visible, .brand:focus-visible, footer a:focus-visible {
+    outline: 3px solid var(--yellow); outline-offset: 3px;
+  }
+  .small { margin-top: 12px; font-size: 14px; color: var(--muted); max-width: 460px; }
+  .done {
+    display: none; margin-top: 24px; max-width: 460px; padding: 18px 20px;
+    background: #1A1E28; color: var(--paper); border-radius: 12px; font-weight: 600;
+  }
+  .done b { color: var(--yellow); }
+  .joined form, .joined .small { display: none; }
+  .joined .done { display: block; }
+
+  .phone { --s: .62; width: calc(428px * var(--s)); height: calc(868px * var(--s)); margin: 18px auto 4px; }
+  .phone .device { transform: scale(var(--s)); transform-origin: 0 0; }
+  .phone .device::after {
+    content: ""; position: absolute; z-index: -1; inset: 40px 24px 0; border-radius: 68px;
+    box-shadow: 0 44px 48px rgba(0, 0, 0, .55);
+  }
+  .phone .app {
+    position: relative; overflow: hidden; padding: 112px 20px 104px;
+    display: flex; flex-direction: column; gap: 14px;
+    background: linear-gradient(var(--panel-lo), var(--night));
+  }
+  /* devices.css makes every child a block. Put inline text and SVG shapes back. */
+  .app em, .app svg * { display: inline; }
+  .i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .status { position: absolute; z-index: 3; top: 18px; left: 38px; right: 30px; display: flex; justify-content: space-between; align-items: center; font: 700 16px Inter, sans-serif; }
+  .status .icons { display: flex; gap: 5px; }
+  .status .i { width: 17px; height: 17px; }
+  .bar { position: absolute; z-index: 3; top: 58px; left: 20px; right: 20px; display: flex; align-items: center; justify-content: space-between; }
+  .bar .round { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--panel); }
+  .bar .i { width: 20px; height: 20px; }
+  .bar .wordmark { font-size: 28px; }
+  .app .pic { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; object-position: center top; border-radius: 22px; }
+  .app .card { background: var(--panel); border-radius: 22px; padding: 18px 20px 20px; }
+  .app .card .caps { color: var(--yellow); display: flex; justify-content: space-between; align-items: center; }
+  .app .streak { display: inline-flex; align-items: center; gap: 4px; letter-spacing: 0; font-size: 14px; color: var(--paper); }
+  .app .streak .i { width: 18px; height: 18px; color: var(--red); fill: var(--red); }
+  .app .row .i { width: 18px; height: 18px; color: var(--muted); }
+  .app .q { font: 400 40px/.98 "Bebas Neue", sans-serif; margin-top: 8px; text-transform: uppercase; }
+  .app .who { display: grid; gap: 10px; margin-top: 16px; }
+  .app .row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: var(--panel-lo); font-size: 15px; }
+  .app .dot { width: 32px; height: 32px; border-radius: 50%; flex: none; }
+  .app .dot.sam { background: var(--sam); }
+  .app .dot.alex { background: var(--alex); box-shadow: 0 -9px 0 -5px var(--alex); }
+  .app .row b { display: block; font-weight: 700; }
+  .app .row span { color: var(--muted); }
+  .app .row .ok { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; color: var(--sam); font-weight: 700; }
+  .app .row .ok .i { color: var(--sam); }
+  .app .row .lock { margin-left: auto; }
+  .app .go { flex: none; width: 100%; font-size: 18px; }
+  .nav {
+    position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 90px; padding: 11px 14px 0;
+    display: flex; background: var(--ink); border-top: 1px solid var(--panel);
+  }
+  .nav span { flex: 1; display: grid; justify-items: center; align-content: start; gap: 5px; font: 700 11px Inter, sans-serif; color: var(--muted); }
+  .nav .on { color: var(--yellow); }
+  .homebar { position: absolute; z-index: 3; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: var(--paper); }
+
+  /* The night sky of the reels behind the hero: the moon, stars and the reel heart. */
+  header, main { position: relative; }
+  .sky { position: absolute; left: 0; right: 0; top: 0; height: 900px; overflow: hidden; pointer-events: none; }
+  .moon { position: absolute; top: 18px; right: 20px; width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 12px -6px 0 0 var(--moon); filter: drop-shadow(0 0 18px rgba(185, 196, 255, .35)); }
+  .star { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff; animation: twinkle 3s ease-in-out infinite alternate; }
+  .spark { position: absolute; width: 18px; height: 18px; background: #fff; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); animation: twinkle 3s ease-in-out infinite alternate; }
+  @keyframes twinkle { from { opacity: .25; } to { opacity: .9; } }
+  .heart { position: absolute; width: 34px; height: 34px; animation: bob 5s ease-in-out infinite alternate; }
+  .heart { fill: var(--heart); stroke: #fff; stroke-width: 2.4; stroke-linejoin: round; overflow: visible; }
+  @keyframes bob { from { transform: translateY(0) rotate(-8deg); } to { transform: translateY(-14px) rotate(6deg); } }
+  .sky .s1 { top: 120px; left: 12%; } .sky .s2 { top: 60px; left: 40%; animation-delay: -1s; }
+  .sky .s3 { top: 260px; left: 4%; animation-delay: -2s; } .sky .s4 { top: 420px; right: 4%; animation-delay: -.5s; }
+  .sky .s5 { top: 200px; right: 30%; animation-delay: -1.6s; } .sky .s6 { top: 560px; left: 46%; animation-delay: -2.4s; }
+  .sky .p1 { top: 170px; left: 52%; } .sky .p2 { top: 520px; left: 3%; width: 14px; height: 14px; animation-delay: -1.4s; }
+  .sky .h1 { top: 330px; right: 3%; } .sky .h2 { top: 640px; left: 5%; width: 26px; height: 26px; animation-delay: -2.5s; }
+
+  /* Section titles and step headings use the reel label: a white line, then the word in its colour. */
+  .kicker { color: var(--yellow); }
+  .title { font-size: clamp(44px, 12vw, 72px); line-height: .92; margin-top: 10px; }
+  .title .c { display: block; color: var(--yellow); }
+
+  /* The reels: the same couple, the habit that hurts above the habit that helps. */
+  .reel { padding-top: 72px; display: grid; gap: 28px; align-items: center; }
+  .reel .frame { position: relative; width: min(100%, 340px); margin: 0 auto; }
+  .reel .frame img { display: block; width: 100%; border-radius: 28px; box-shadow: 0 24px 40px -12px rgba(0, 0, 0, .6); }
+  .reel .tag {
+    position: absolute; left: -10px; bottom: 22px; padding: 8px 14px; border-radius: 99px; transform: rotate(-4deg);
+    background: var(--paper); color: var(--ink); font: 700 14px/1 Inter, sans-serif; box-shadow: 0 10px 24px rgba(0, 0, 0, .4);
+  }
+  .reel .body { margin-top: 16px; max-width: 30em; color: #D5CFC4; font-size: 18px; }
+  .reel .pair { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+  .reel .pill { padding: 8px 14px; border-radius: 99px; font: 400 22px/1 "Bebas Neue", sans-serif; letter-spacing: .04em; }
+  .reel .pill.bad { background: var(--wine); color: var(--red); }
+  .reel .pill.good { background: var(--panel); color: var(--yellow); }
+  .reel .vs { align-self: center; padding: 6px 12px; border-radius: 99px; background: var(--yellow); color: var(--ink); font: 400 20px/1 "Bebas Neue", sans-serif; border: 3px solid var(--ink); box-shadow: 0 0 0 2px var(--yellow); }
+
+  .steps { padding-top: 88px; }
+  .steps ol { list-style: none; padding: 0; display: grid; gap: 16px; margin-top: 28px; }
+  .steps li {
+    position: relative; overflow: hidden; padding: 26px 26px 30px; border-radius: 28px;
+    background: linear-gradient(160deg, var(--panel), var(--panel-lo)); border: 1px solid rgba(255, 255, 255, .06);
+  }
+  .steps li::after {
+    content: ""; position: absolute; right: -60px; top: -60px; width: 180px; height: 180px; border-radius: 50%;
+    background: radial-gradient(var(--c), transparent 70%); opacity: .18;
+  }
+  .steps li:nth-child(1) { --c: var(--red); }
+  .steps li:nth-child(2) { --c: var(--yellow); }
+  .steps li:nth-child(3) { --c: var(--sam); }
+  .steps .n {
+    display: inline-grid; place-items: center; min-width: 64px; height: 38px; padding: 0 14px; border-radius: 99px;
+    background: var(--c); color: var(--ink); border: 3px solid var(--ink); box-shadow: 0 0 0 2px var(--c);
+    font: 400 22px/1 "Bebas Neue", sans-serif; letter-spacing: .06em;
+  }
+  .steps li h2 { font-size: 40px; line-height: .95; margin-top: 18px; }
+  .steps li h2 .c { display: block; color: var(--c); }
+  .steps li p { margin-top: 12px; color: #D5CFC4; max-width: 28em; }
+
+  /* The two panels of the reels as hills: the red room above, the teal room below. */
+  .ground-hills { display: block; width: 100%; height: 120px; margin-top: 56px; margin-bottom: -2px; }
+  .ground-hills .wine { fill: var(--wine); }
+  .ground-hills .teal { fill: var(--panel); }
+  .ground { background: var(--panel); }
+  .close { padding-top: 40px; padding-bottom: 72px; text-align: center; }
+  .close .logo { display: block; width: 96px; height: 96px; margin: 0 auto 22px; border-radius: 50%; box-shadow: 0 0 0 6px var(--panel-lo), 0 18px 40px rgba(0, 0, 0, .35); }
+  .close h2 { font-size: clamp(40px, 10vw, 72px); line-height: .95; }
+  .close h2 .y { color: var(--yellow); }
+  .close .btn { margin-top: 26px; }
+
+  footer { border-top: 1px solid rgba(255, 255, 255, .2); padding: 24px 0 36px; color: #D5CFC4; font-size: 14px; }
+  footer a { color: var(--paper); }
+  footer .wordmark { display: block; margin-bottom: 8px; color: var(--paper); }
+
+  @media (prefers-reduced-motion: reduce) { .star, .spark, .heart { animation: none; } }
+
+  @media (min-width: 860px) {
+    header { padding-top: 30px; }
+    .hero { grid-template-columns: 1.05fr .95fr; align-items: center; gap: 40px; padding-top: 36px; }
+    #join { display: block; }
+    .phone { --s: .8; margin: 0 auto; order: 0; }
+    h1 { font-size: 68px; }
+    .lede { font-size: 20px; }
+    form { grid-template-columns: 1fr auto; }
+    .steps ol { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .reel { grid-template-columns: .8fr 1.2fr; gap: 64px; }
+    .reel .frame { order: -1; }
+    .ground-hills { height: 170px; }
+    .moon { top: 70px; right: 8%; width: 60px; height: 60px; box-shadow: inset 16px -8px 0 0 var(--moon); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Icons: Lucide (ISC licence). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-signal" viewBox="0 0 24 24"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24"><rect width="16" height="10" x="2" y="7" rx="2" ry="2"/><line x1="22" x2="22" y1="11" y2="13"/><line x1="6" x2="6" y1="11" y2="13"/><line x1="10" x2="10" y1="11" y2="13"/><line x1="14" x2="14" y1="11" y2="13"/></symbol>
+  <symbol id="reel-heart" viewBox="0 0 34 34"><path d="M17 30C9 24 3 19 3 12.5 3 8 6.5 5 10.5 5c2.7 0 5 1.4 6.5 3.6C18.5 6.4 20.8 5 23.5 5 27.5 5 31 8 31 12.5 31 19 25 24 17 30z"/></symbol>
+</svg>
+
+<div class="sky" aria-hidden="true">
+  <div class="moon"></div>
+  <i class="star s1"></i><i class="star s2"></i><i class="star s3"></i><i class="star s4"></i><i class="star s5"></i><i class="star s6"></i>
+  <i class="spark p1"></i><i class="spark p2"></i>
+  <svg class="heart h1"><use href="#reel-heart"/></svg><svg class="heart h2"><use href="#reel-heart"/></svg>
+</div>
+
+<main>
+  <header class="wrap">
+    <a class="brand" href="#signup">
+      <img src="assets/icon.png" alt="">
+      <span class="wordmark">Better Couple</span>
+    </a>
+  </header>
+
+  <section class="wrap hero">
+    <div id="join">
+      <h1>One question a day.<br><span class="y">A better couple.</span></h1>
+      <p class="lede">Both of you answer the same small question. Then you see each other's answer, and talk.</p>
+      <form id="signup">
+        <input type="email" name="email_address" autocomplete="email" required placeholder="Your email">
+        <button type="submit">Get the app</button>
+      </form>
+      <p class="small" id="hint">The app is not out yet. Join the list and you get it first. No spam.</p>
+      <p class="done">You are on the list. <b>Check your email</b> to confirm.</p>
+    </div>
+
+    <div class="phone" role="img" aria-label="The app on a phone: today's question for the two of you, with Sam's answer hidden until you answer">
+      <div class="device device-iphone-14-pro" aria-hidden="true">
+        <div class="device-frame">
+          <div class="device-screen app">
+            <div class="status">
+              <span>9:41</span>
+              <span class="icons"><svg class="i"><use href="#i-signal"/></svg><svg class="i"><use href="#i-wifi"/></svg><svg class="i"><use href="#i-battery"/></svg></span>
+            </div>
+            <div class="bar">
+              <span class="round"><svg class="i"><use href="#i-cal"/></svg></span>
+              <span class="wordmark">Better Couple</span>
+              <span class="round"><svg class="i"><use href="#i-bell"/></svg></span>
+            </div>
+            <img class="pic" src="assets/hug.webp" alt="">
+            <div class="card">
+              <p class="caps">Today's question <span class="streak"><svg class="i"><use href="#i-flame"/></svg>12</span></p>
+              <p class="q">What made you smile today?</p>
+              <div class="who">
+                <div class="row"><i class="dot sam"></i><div><b>Sam</b><span>Answer hidden</span></div><span class="ok"><svg class="i"><use href="#i-check"/></svg>Done</span></div>
+                <div class="row"><i class="dot alex"></i><div><b>You</b><span>Answer to see Sam's</span></div><svg class="i lock"><use href="#i-lock"/></svg></div>
+              </div>
+            </div>
+            <span class="btn go">Answer</span>
+            <div class="nav">
+              <span><svg class="i"><use href="#i-home"/></svg>Home</span>
+              <span class="on"><svg class="i"><use href="#i-chat"/></svg>Today</span>
+              <span><svg class="i"><use href="#i-heart"/></svg>Us</span>
+              <span><svg class="i"><use href="#i-user"/></svg>Profile</span>
+            </div>
+            <div class="homebar"></div>
+          </div>
+        </div>
+        <div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div>
+        <div class="device-btns"></div><div class="device-power"></div><div class="device-home"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap reel">
+    <div>
+      <p class="caps kicker">From the reels</p>
+      <h2 class="title">Same moment.<span class="c">Two partners.</span></h2>
+      <p class="body">Every day on @bettercouple.daily, the same couple lives the same moment twice: once with the habit that hurts, once with the habit that helps. The app turns that into one small question for the two of you.</p>
+      <div class="pair"><span class="pill bad">Partners who blame</span><span class="vs">VS</span><span class="pill good">Partners who help</span></div>
+    </div>
+    <div class="frame">
+      <img src="assets/split.webp" alt="A reel: above, partners who blame sit apart on their phones; below, partners who help sit close and hug.">
+      <span class="tag">Which partner are you?</span>
+    </div>
+  </section>
+
+  <section class="wrap steps" aria-labelledby="how">
+    <p class="caps kicker">How it works</p>
+    <h2 class="title" id="how">Two minutes.<span class="c">Every day.</span></h2>
+    <ol>
+      <li>
+        <span class="n">Step 1</span>
+        <h2>Get today's<span class="c">question.</span></h2>
+        <p>One small question for the two of you, every day.</p>
+      </li>
+      <li>
+        <span class="n">Step 2</span>
+        <h2>Both of you<span class="c">answer.</span></h2>
+        <p>Your partner's answer stays hidden until you give yours.</p>
+      </li>
+      <li>
+        <span class="n">Step 3</span>
+        <h2>Talk it<span class="c">through.</span></h2>
+        <p>Keep the streak going and learn something new about each other.</p>
+      </li>
+    </ol>
+  </section>
+
+</main>
+
+<svg class="ground-hills" viewBox="0 0 390 110" preserveAspectRatio="none" aria-hidden="true">
+  <path class="wine" d="M0 110V46C40 14 86 12 130 40s92 34 138 8 86-30 122-6v68z"/>
+  <path class="teal" d="M0 110V78c44-24 84-22 128-4s96 18 140-4 84-18 122 2v38z"/>
+</svg>
+<div class="ground">
+  <section class="wrap close">
+    <img class="logo" src="assets/icon.png" alt="">
+    <h2>One question.<br><span class="y">A better couple.</span></h2>
+    <a class="btn" href="#signup">Get the app</a>
+  </section>
+
+<footer>
+  <div class="wrap">
+    <p class="wordmark">Better Couple</p>
+    <p>From <a href="https://www.instagram.com/bettercouple.daily/">@bettercouple.daily</a> on Instagram.</p>
+  </div>
+</footer>
+</div>
+
+<script>
+  const KIT_FORM = '';
+  const form = document.getElementById('signup');
+  const hint = document.getElementById('hint');
+  const button = form.querySelector('button');
+  const warn = (text) => { hint.textContent = text; hint.style.color = 'var(--red)'; };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const input = form.elements.email_address;
+    if (!input.checkValidity()) {
+      warn('Type a real email, for example name@gmail.com.');
+      input.focus();
+      return;
+    }
+    button.disabled = true;
+    button.textContent = 'Sending...';
+    try {
+      if (!KIT_FORM) { document.getElementById('join').classList.add('joined'); return; }
+      const res = await fetch(KIT_FORM, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new URLSearchParams({ email_address: input.value.trim() }),
+      });
+      const data = await res.json();
+      if (data.status !== 'success') throw new Error('Kit said: ' + JSON.stringify(data));
+      document.getElementById('join').classList.add('joined');
+    } catch (err) {
+      console.error(err);
+      warn('That did not work. Check your internet and try again.');
+      button.disabled = false;
+      button.textContent = 'Get the app';
+    }
+  });
+</script>
+</body>
+</html>
